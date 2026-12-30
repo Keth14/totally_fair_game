@@ -1,9 +1,11 @@
 # Totally Fair Game
 
+> **[▶ PLAY THE GAME NOW](https://keth14.github.io/totally_fair_game/)**
+
 A deliberately unfair, rage-baiting browser platformer. The goal is simple: reach the green exit. The game is not.
 
 ## Play
-Open `index.html` in a browser, or enable GitHub Pages for this repository (Settings → Pages → Deploy from a branch → `main` → `/ (root)`).
+**[Launch Totally Fair Game]( https://keth14.github.io/totally_fair_game/ )**
 
 ## Controls
 - Move: A/D or ←/→
