@@ -1,73 +1,24 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Totally Fair Game</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700;800&display=swap');
 :root{--ink:#f4f0e8;--muted:#98948d;--red:#ff4e45;--lime:#c8ff55;--bg:#11110f}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#343129 0,#171714 48%,#0c0c0b 100%);color:var(--ink);font-family:'Space Grotesk',sans-serif;min-height:100vh;display:grid;place-items:center;padding:18px;overflow-x:hidden}
-.shell{width:min(960px,100%)}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}.brand{font:500 11px 'DM Mono';letter-spacing:.22em;color:var(--lime)}.status{font:11px 'DM Mono';color:#aaa}.panel{border:1px solid #39382f;background:#171714eF;box-shadow:0 24px 90px #0009;border-radius:18px;overflow:hidden}
+.shell{width:min(960px,100%)}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:10px}.brand{font:500 11px 'DM Mono';letter-spacing:.22em;color:var(--lime)}.status{font:11px 'DM Mono';color:#aaa;background:none;border:1px solid #39382f;border-radius:99px;padding:8px 12px;cursor:pointer}.panel{border:1px solid #39382f;background:#171714eF;box-shadow:0 24px 90px #0009;border-radius:18px;overflow:hidden}
 .hud{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #39382f;gap:12px}.stat{display:flex;flex-direction:column;gap:3px}.stat small{font:10px 'DM Mono';color:var(--muted);letter-spacing:.13em}.stat b{font-size:18px}.rage{flex:1;max-width:220px}.bar{height:7px;background:#39382f;border-radius:9px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lime),#ffb34d,var(--red));transition:width .2s}
-.stage{position:relative;background:#d7d0bc;overflow:hidden;touch-action: manipulation}.stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#10100edb;padding:20px;text-align:center}.overlay.hidden{display:none}.overlay:not(.hidden)~.touch{visibility:hidden}.modal{max-width:470px}.eyebrow{font:11px 'DM Mono';color:var(--lime);letter-spacing:.2em}.modal h1{font-size:clamp(36px,7vw,66px);line-height:.92;letter-spacing:-.07em;margin:13px 0}.modal p{color:#c1bdb4;line-height:1.55;font-size:14px}.btn{border:0;border-radius:9px;padding:14px 23px;background:var(--lime);color:#111;font:800 13px 'Space Grotesk';cursor:pointer;box-shadow:0 5px 0 #799d2f;transition:transform .08s}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #799d2f}.sub{font:10px 'DM Mono';color:#777;margin-top:16px}.bottom{padding:13px 18px;display:flex;justify-content:space-between;gap:14px;align-items:center;border-top:1px solid #39382f;color:var(--muted);font:10px 'DM Mono'}.controls{display:flex;gap:8px}.key{border:1px solid #555247;border-radius:5px;padding:4px 7px;color:#eee}.toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#151511eF;border:1px solid #6d674f;color:var(--lime);padding:9px 13px;border-radius:7px;font:11px 'DM Mono';white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}.touch{display:none;position:absolute;bottom:13px;left:0;right:0;justify-content:space-between;padding:0 14px;pointer-events:none}.touch button{pointer-events:auto;background:#171714bb;color:white;border:1px solid #ffffff55;border-radius:50%;width:54px;height:54px;font-weight:800;font-size:19px;touch-action:none}
-@media(max-width:650px){body{padding:10px}.hud{padding:11px}.stat b{font-size:15px}.bottom{font-size:9px}.touch{display:flex;position:static;padding:10px 14px;background:#191a16}.stage canvas{aspect-ratio:4/3}.controls{display:none}}
+.stage{position:relative;background:#d7d0bc;overflow:hidden;touch-action: manipulation}.stage canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;}.overlay{position:absolute;inset:0;display:grid;place-items:center;background:#10100edb;padding:20px;text-align:center}.overlay.hidden{display:none}.overlay:not(.hidden)~.touch{visibility:hidden}.modal{max-width:470px}.eyebrow{font:11px 'DM Mono';color:var(--lime);letter-spacing:.2em}.modal h1{font-size:clamp(36px,7vw,66px);line-height:.92;letter-spacing:-.07em;margin:13px 0}.modal p{color:#c1bdb4;line-height:1.55;font-size:14px}.btn{border:0;border-radius:9px;padding:14px 23px;background:var(--lime);color:#111;font:800 13px 'Space Grotesk';cursor:pointer;box-shadow:0 5px 0 #799d2f;transition:transform .08s}.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #799d2f}.sub{font:10px 'DM Mono';color:#777;margin-top:16px}.bottom{padding:13px 18px;display:flex;justify-content:space-between;gap:14px;align-items:center;border-top:1px solid #39382f;color:var(--muted);font:10px 'DM Mono'}.controls{display:flex;gap:8px}.key{border:1px solid #555247;border-radius:5px;padding:4px 7px;color:#eee}.toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#151511eF;border:1px solid #6d674f;color:var(--lime);padding:9px 13px;border-radius:7px;font:11px 'DM Mono';white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}.toast.show{opacity:1}.touch{display:none;position:absolute;bottom:13px;left:0;right:0;justify-content:space-between;padding:0 14px;pointer-events:none}.touch button{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:auto;background:#171714bb;color:white;border:1px solid #ffffff55;border-radius:50%;width:64px;height:64px;font-weight:800;font-size:19px;touch-action:none}
+@media(max-width:650px){body{padding:10px}.hud{padding:11px}.stat b{font-size:15px}.bottom{font-size:9px}.touch{display:flex;position:static;padding:10px 14px;background:#191a16}.stage canvas{aspect-ratio:1/1}#right{margin:0 auto 0 14px}.controls{display:none}}
+@media(max-height:500px){body{padding:4px}.top,.bottom{display:none}.shell{width:min(960px,100%,calc((100vh - 80px)*16/9))}.hud{padding:6px 14px}.touch{display:flex;position:fixed;background:none;padding:0 10px;bottom:14px}#right{margin:0 auto 0 8px}.touch button{width:60px;height:60px}}
 </style></head><body><main class="shell">
-<div class="top"><div class="brand">◆ TOTALLY FAIR STUDIOS</div><div class="status">v1.0 · SKILL ISSUE EDITION</div></div>
+<div class="top"><div class="brand">◆ TOTALLY FAIR STUDIOS</div><button class="status" id="sound">SOUND ON</button></div>
 <section class="panel"><div class="hud">
 <div class="stat"><small>LEVEL</small><b id="level">01</b></div><div class="stat"><small>DEATHS</small><b id="deaths">0</b></div><div class="stat"><small>BEST STREAK</small><b id="best">0</b></div><div class="stat rage"><small>ANGER INDEX <span id="rageNum">0</span>%</small><div class="bar"><i id="rageBar"></i></div></div>
-</div><div class="stage"><canvas id="game" width="960" height="540"></canvas><div class="toast" id="toast">NICE TRY.</div><div class="overlay" id="overlay"><div class="modal"><div class="eyebrow">A COMPLETELY NORMAL PLATFORMER</div><h1>THIS IS<br>FAIR.</h1><p>Reach the green flag. That's literally it.<br>There are absolutely no tricks. Promise.</p><button class="btn" id="start">I AM BUILT DIFFERENT →</button><div class="sub">WASD / ARROWS TO MOVE · SPACE TO JUMP</div></div></div><div class="touch"><button id="left">←</button><button id="jump">↑</button><button id="right">→</button></div></div>
+</div><div class="stage"><canvas id="game" width="960" height="540"></canvas><div class="toast" id="toast">NICE TRY.</div><div class="overlay" id="overlay"><div class="modal"><div class="eyebrow">A COMPLETELY NORMAL PLATFORMER</div><h1>THIS IS<br>FAIR.</h1><p>Reach the green flag. That's literally it.<br>There are absolutely no tricks. Promise.</p><button class="btn" id="start">I AM BUILT DIFFERENT →</button><div class="sub">WASD / ARROWS TO MOVE · SPACE TO JUMP</div></div></div><div class="touch"><button id="left">←</button><button id="right">→</button><button id="jump">↑</button></div></div>
 <div class="bottom"><span id="hint">TIP: Trust your instincts. Not the game.</span><div class="controls"><span class="key">A</span><span class="key">D</span><span class="key">SPACE</span></div><span>NO REFUNDS.</span></div></section>
 </main>
-<script>
-(()=>{
-const c=document.getElementById('game'),x=c.getContext('2d'),$=id=>document.getElementById(id);
-let level=0,deaths=0,anger=0,streak=0,best=0,started=false,won=false,frame=0,toastTimer=0,shake=0;
-const W=960,H=540,keys={},p={x:70,y:430,vx:0,vy:0,w:27,h:34,ground:false,face:1};
-const levels=[
-{title:'THE WARM-UP',start:70,goal:875,plats:[[0,485,960,55],[180,405,115,16],[370,330,110,16],[570,405,120,16],[760,330,110,16]],spikes:[[320,469,40,16],[510,469,44,16],[700,469,40,16]],fake:[],trick:'none'},
-{title:'TRUST ISSUES',start:55,goal:875,plats:[[0,485,960,55],[160,410,110,16],[340,335,110,16],[520,410,110,16],[700,335,110,16]],spikes:[[270,469,55,16],[450,469,55,16],[630,469,55,16]],fake:[[160,410,110,16]],trick:'fake'},
-{title:'THE FLOOR IS A LIE',start:55,goal:875,plats:[[0,485,960,55],[180,400,100,16],[360,320,100,16],[550,400,100,16],[740,320,100,16]],spikes:[[300,469,80,16],[470,469,80,16],[660,469,80,16]],fake:[],trick:'collapse'},
-{title:'PERSONAL SPACE',start:55,goal:875,plats:[[0,485,960,55],[170,400,100,16],[350,320,100,16],[540,400,100,16],[730,320,100,16]],spikes:[[300,469,80,16],[480,469,80,16],[670,469,80,16]],fake:[],trick:'reverse'},
-{title:'THE EXIT IS RIGHT THERE',start:55,goal:875,plats:[[0,485,960,55],[150,410,90,16],[315,340,90,16],[480,270,90,16],[645,340,90,16],[800,410,90,16]],spikes:[[260,469,45,16],[425,469,45,16],[590,469,45,16],[755,469,45,16]],fake:[],trick:'goal'}
-];
-let current,collapsed=new Set(),checkpoint=0,reverseUntil=0;
-function load(n){level=n%levels.length;current=JSON.parse(JSON.stringify(levels[level]));collapsed.clear();p.x=current.start;p.y=430;p.vx=p.vy=0;p.ground=false;won=false;updateHud();$('hint').textContent=['TIP: Trust your instincts. Not the game.','TIP: Green platforms are usually safe. Usually.','TIP: Gravity is a social construct.','TIP: Left is the new right.','TIP: The finish line is emotionally unavailable.'][level]}
-function updateHud(){$('level').textContent=String(level+1).padStart(2,'0');$('deaths').textContent=deaths;$('best').textContent=best;$('rageNum').textContent=Math.min(100,anger);$('rageBar').style.width=Math.min(100,anger)+'%'}
-function say(t){$('toast').textContent=t;$('toast').classList.add('show');toastTimer=95}
-function die(msg='YOU DIED. BEAUTIFULLY.') {deaths++;anger=Math.min(100,anger+8+Math.floor(Math.random()*8));streak=0;shake=16;p.x=current.start;p.y=430;p.vx=p.vy=0;p.ground=false;collapsed.clear();updateHud();say(msg);if(deaths%4===0){setTimeout(()=>say('HAVE YOU CONSIDERED GETTING GOOD?'),600)}}
-function rect(a,b,w,h,col){x.fillStyle=col;x.fillRect(a,b,w,h)}
-function draw(){frame++;x.save();if(shake>0){x.translate((Math.random()-.5)*shake,(Math.random()-.5)*shake);shake*=.86}
-let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#d9d1bd');g.addColorStop(1,'#a9a18e');x.fillStyle=g;x.fillRect(0,0,W,H);
-x.fillStyle='#292820';x.font='bold 13px monospace';x.fillText(current.title,28,35);
-x.fillStyle='#ffffff35';for(let i=0;i<50;i++){let xx=(i*197)%W,yy=(i*83)%H;x.fillRect(xx,yy,2,2)}
-// background taunt
-x.fillStyle='#35332918';x.font='900 72px sans-serif';x.fillText('FAIR',390,190);
-current.plats.forEach((q,i)=>{if(collapsed.has(i))return;let [a,b,w,h]=q;rect(a,b,w,h,current.fake.some(f=>f[0]===a)?'#c8b18a':'#45483b');rect(a,b,w,4,'#c8ff55');if(current.trick==='collapse'&&i>0&&p.x>a-40&&p.x<a+w+40&&p.y+p.h>=b-3&&p.y+p.h<=b+12&&p.ground){if(!current._timers)current._timers={};current._timers[i]=(current._timers[i]||0)+1;if(current._timers[i]>30)collapsed.add(i)}})
-current.spikes.forEach(([a,b,w,h])=>{x.fillStyle='#c53f39';for(let xx=a;xx<a+w;xx+=16){x.beginPath();x.moveTo(xx,b+h);x.lineTo(xx+8,b);x.lineTo(xx+16,b+h);x.fill()}});
-rect(875,245,7,240,'#4b6040');rect(882,245,43,27,'#c8ff55');x.fillStyle='#28311c';x.font='bold 12px monospace';x.fillText('EXIT',885,263);
-if(current.trick==='reverse'&&frame%300<140){x.fillStyle='#b52f2f';x.font='bold 16px monospace';x.fillText('CONTROLS: NORMAL*',680,55)}
-// player
-rect(p.x+3,p.y+7,p.w-6,p.h-7,'#22221e');rect(p.x,p.y,p.w,p.h-8,'#ff674f');rect(p.x+(p.face>0?17:5),p.y+9,5,5,'#fff');rect(p.x+(p.face>0?19:7),p.y+10,2,2,'#151515');rect(p.x+5,p.y+p.h-5,7,5,'#222');rect(p.x+17,p.y+p.h-5,7,5,'#222');
-x.restore();
-}
-function update(){if(!started||won){draw();requestAnimationFrame(update);return}
-let trick=current.trick,rev=trick==='reverse'&&frame%300<140, left=!!keys.ArrowLeft||!!keys.a,right=!!keys.ArrowRight||!!keys.d,jump=!!keys.Space||!!keys.ArrowUp||!!keys.w;
-if(rev)[left,right]=[right,left];
-p.vx=(right-left)*4.1;if(left)p.face=-1;if(right)p.face=1;
-if(jump&&p.ground){p.vy=-12.8;p.ground=false;keys.Space=false;keys.ArrowUp=false;keys.w=false}
-p.vy+=.58;if(p.vy>13)p.vy=13;p.x+=p.vx;p.y+=p.vy;p.x=Math.max(0,Math.min(W-p.w,p.x));p.ground=false;
-current.plats.forEach((q,i)=>{if(collapsed.has(i))return;let [a,b,w,h]=q;if(p.vy>=0&&p.x+p.w>a&&p.x<a+w&&p.y+p.h>=b&&p.y+p.h-p.vy<=b+5){p.y=b-p.h;p.vy=0;p.ground=true;if(current.fake.some(f=>f[0]===a)&&!current._foo){current._foo=true;setTimeout(()=>die('THAT PLATFORM WAS A DECOY.'),180)}}});
-if(current.spikes.some(([a,b,w,h])=>p.x+p.w>a+3&&p.x<a+w-3&&p.y+p.h>b+3&&p.y<b+h+5))die('THE SPIKES WERE JUST DECORATION. (THEY WEREN’T.)');
-if(p.y>H+30)die('FALL DAMAGE. VERY REAL.');
-if(trick==='goal'&&p.x>820&&p.y<400&&frame%2===0){die('THE EXIT MOVED. YOU SAW NOTHING.');current.trick='none';current.goal=930}
-if(p.x>855&&p.y+p.h>220&&p.y<490){if(trick==='goal'&&Math.random()<.035){die('YOU THOUGHT.');}else{won=true;streak++;best=Math.max(best,streak);anger=Math.max(0,anger-5);updateHud();say('WAIT… THAT ACTUALLY WORKED?');setTimeout(()=>{if(level===4){$('overlay').classList.remove('hidden');$('overlay').innerHTML='<div class="modal"><div class="eyebrow">CONGRATULATIONS, VICTIM</div><h1>YOU<br>WON?</h1><p>You beat the game. We are legally required to tell you that was luck.</p><button class="btn" id="again">PLAY AGAIN (WHY)</button><div class="sub">DEATHS: '+deaths+' · ANGER: '+anger+'%</div></div>';$('again').onclick=()=>{anger=0;deaths=0;load(0);$('overlay').classList.add('hidden');started=true}}else load(level+1)},1100)}}
-if(toastTimer-->0&&toastTimer===0)$('toast').classList.remove('show');if(anger>=100&&frame%220===0)say('ANGER MAXED. SKILL STILL MINIMAL.');updateHud();draw();requestAnimationFrame(update)}
-function start(){started=true;$('overlay').classList.add('hidden');load(0);requestAnimationFrame(update)}
-$('start').onclick=start;
-window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','Space'].includes(e.code))e.preventDefault();keys[e.key]=true;keys[e.code]=true;if(!started&&e.code==='Enter')start()});
-window.addEventListener('keyup',e=>{keys[e.key]=false;keys[e.code]=false});
-function hold(id,k){let el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();keys[k]=true;el.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>keys[k]=false))}
-hold('left','ArrowLeft');hold('right','ArrowRight');hold('jump','Space');
-load(0);draw();
-})();
-</script></body></html>
+<script src="levels.js?v=2"></script>
+<script src="game.js?v=2"></script>
+</body></html>

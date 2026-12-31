@@ -13,10 +13,9 @@ A deliberately unfair, rage-baiting browser platformer. The goal is simple: reac
 - Mobile: on-screen controls
 
 ## Features
-- Five escalating levels of platforming spite
-- Decoy platforms, collapsing floors, reversed controls and a deeply untrustworthy exit
-- Death counter, anger meter, streak tracking, taunts and restart loop
-- Responsive canvas gameplay with touch controls
-- No build step or external game engine required
+- Five levels, five lies: a pit, a decoy platform, a crumbling floor, reversed controls and an exit that runs away
+- Pop-up spikes, falling spikes and an invisible block
+- Same speed on every screen, touch controls on phones, sound effects
+- Every level is beatable (checked by a bot)
 
 Have fun. That's an order.
