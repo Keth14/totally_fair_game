@@ -4,10 +4,10 @@
   const { G, PW, PH, W, LEVELS } = Engine, H = 540;
   const SKY = [['#f3d9b1', '#b9c7b4', '#7f9a86'], ['#e9c3c0', '#a9a0c4', '#6f6a96'], ['#f0b98f', '#b77f86', '#73566f'], ['#c9d3c2', '#8fb0ad', '#587d80'], ['#f4c56f', '#d9806a', '#8a4f66']];
   const keys = {}, parts = [], reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let g = Engine.make(0), level = 0, deaths = 0, anger = 0, streak = 0, best = 0, mode = 'menu', wait = 0, shake = 0, cam = 0, vw = 960, acc = 0, last = 0, squash = 0, run = 0, tick = 0, toastT = 0, ac = null, sound = true;
-  const graves = {}; let resume = 0, lied = false;
-  try { best = +localStorage.getItem('tfg-best') || 0; const s = JSON.parse(localStorage.getItem('tfg-run')) || {}; resume = Math.min(Engine.LEVELS.length - 1, s.level | 0); deaths = s.deaths | 0; anger = Math.min(100, s.anger | 0); } catch (e) {}
-  const keep = () => { try { localStorage.setItem('tfg-run', JSON.stringify({ level, deaths, anger })); } catch (e) {} };
+  let g = Engine.make(0), level = 0, deaths = 0, streak = 0, best = 0, mode = 'menu', wait = 0, shake = 0, cam = 0, vw = 960, acc = 0, last = 0, squash = 0, run = 0, tick = 0, toastT = 0, ac = null, sound = true;
+  let resume = 0, lied = false;
+  try { best = +localStorage.getItem('tfg-best') || 0; const s = JSON.parse(localStorage.getItem('tfg-run')) || {}; resume = Math.min(Engine.LEVELS.length - 1, s.level | 0); deaths = s.deaths | 0; } catch (e) {}
+  const keep = () => { try { localStorage.setItem('tfg-run', JSON.stringify({ level, deaths })); } catch (e) {} };
 
   function beep(f, d = .09, type = 'square', to = f, v = .05) {
     if (!sound) return; ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume();
@@ -15,23 +15,23 @@
     a.gain.setValueAtTime(v, t); a.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(a).connect(ac.destination); o.start(t); o.stop(t + d);
   }
   const say = t => { $('toast').textContent = t; $('toast').classList.add('show'); toastT = 110; };
-  function hud() { $('level').textContent = String(level + 1).padStart(2, '0'); $('deaths').textContent = deaths; $('best').textContent = best; $('rageNum').textContent = anger; $('rageBar').style.width = anger + '%'; }
+  function hud() { $('level').textContent = String(level + 1).padStart(2, '0'); $('deaths').textContent = deaths; $('best').textContent = best; }
   function load(n) { level = n; g = Engine.make(n); mode = 'play'; parts.length = 0; $('hint').textContent = g.L.tip; hud(); keep(); }
   function burst(px, py, cols, n, power) { for (let i = 0; i < n; i++) parts.push({ x: px, y: py, vx: (Math.random() - .5) * power, vy: -Math.random() * power + 1, s: 3 + Math.random() * 6, life: 30 + Math.random() * 30, col: cols[i % cols.length] }); }
   const TAUNTS = ['THAT ONE WAS ON PURPOSE, RIGHT?', 'THE GAME SAW THAT.', 'HAVE YOU CONSIDERED GETTING GOOD?', 'WE COULD MAKE IT EASIER. WE WON’T.', 'YOUR THUMBS HAVE RESIGNED.', 'SAME SPOT. BOLD STRATEGY.', 'A PIGEON COULD DO THIS. SLOWLY.', 'PUT THE PHONE DOWN. YOU WON’T.', 'WE’RE NAMING THAT PIT AFTER YOU.', 'SO CLOSE. NOT REALLY.'];
   function die(msg) {
-    deaths++; streak = 0; anger = Math.min(100, anger + 9); mode = 'dead'; wait = 30; (graves[level] = graves[level] || []).push([Math.max(10, Math.min(950, g.x + PW / 2)), Math.min(g.y + PH / 2, G - 8)]); if (graves[level].length > 40) graves[level].shift(); shake = reduce ? 0 : 16;
+    deaths++; streak = 0; mode = 'dead'; wait = 30; shake = reduce ? 0 : 16;
     burst(g.x + PW / 2, Math.min(g.y + PH / 2, H - 20), ['#ff674f', '#ff9a86', '#22221e', '#fff'], 34, 11);
     say(deaths % 3 ? msg : TAUNTS[(deaths / 3 - 1) % TAUNTS.length]); beep(220, .3, 'sawtooth', 50, .08); if (navigator.vibrate) navigator.vibrate(40); hud(); keep();
   }
   function win() {
-    mode = 'won'; wait = 70; streak++; if (streak > best) { best = streak; try { localStorage.setItem('tfg-best', best); } catch (e) {} } anger = Math.max(0, anger - 12);
+    mode = 'won'; wait = 70; streak++; if (streak > best) { best = streak; try { localStorage.setItem('tfg-best', best); } catch (e) {} }
     say('WAIT… THAT ACTUALLY WORKED?'); burst(g.flag + 20, G - 110, ['#c8ff55', '#fff', '#ffd36b'], 50, 9); [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, .12), i * 90)); hud();
   }
   function panel(html, id, then) { mode = 'menu'; const o = $('overlay'); o.classList.remove('hidden'); o.innerHTML = `<div class="modal">${html}</div>`; $(id).onclick = e => { e.currentTarget.blur(); o.classList.add('hidden'); then(); }; }
   function finale() {
     if (!lied) { panel('<div class="eyebrow">GENUINELY, TRULY, THE END</div><h1>YOU<br>WIN!</h1><p>Flawless. Incredible. We never doubted you.</p><button class="btn" id="claim">CLAIM YOUR PRIZE 🎁</button>', 'claim', () => { lied = true; load(level); say('PRIZE: DO THE LAST ONE AGAIN.'); beep(150, .6, 'sawtooth', 60, .09); }); return; }
-    panel(`<div class="eyebrow">CONGRATULATIONS, VICTIM</div><h1>FINE.<br>YOU WON.</h1><p>All ${LEVELS.length} levels, and the last one twice.<br><b>${deaths} deaths.</b> Screenshot it. Nobody will believe you.</p><button class="btn" id="again">SUFFER AGAIN</button>`, 'again', () => { deaths = 0; anger = 0; lied = false; load(0); });
+    panel(`<div class="eyebrow">CONGRATULATIONS, VICTIM</div><h1>FINE.<br>YOU WON.</h1><p>All ${LEVELS.length} levels, and the last one twice.<br><b>${deaths} deaths.</b> Screenshot it. Nobody will believe you.</p><button class="btn" id="again">SUFFER AGAIN</button>`, 'again', () => { deaths = 0; lied = false; load(0); });
   }
 
   /* ---------- one tick: 60 a second on every screen ---------- */
@@ -84,7 +84,6 @@
     x.save(); x.translate(-cam + (Math.random() - .5) * shake, (Math.random() - .5) * shake);
     x.fillStyle = '#23221c14'; x.font = '900 96px "Space Grotesk", sans-serif'; x.fillText('FAIR', 360, 190);
     if (L.reverse) { const [a, b] = L.reverse; x.fillStyle = '#d9443c22'; x.fillRect(a, 0, b - a, G); x.fillStyle = '#8f231e'; x.font = '700 15px "DM Mono", monospace'; x.textAlign = 'center'; x.fillText('CONTROLS: NORMAL*', (a + b) / 2, 80); x.textAlign = 'left'; }
-    for (const [gx, gy] of graves[level] || []) { x.strokeStyle = '#23221c40'; x.lineWidth = 3; x.beginPath(); x.moveTo(gx - 6, gy - 6); x.lineTo(gx + 6, gy + 6); x.moveTo(gx + 6, gy - 6); x.lineTo(gx - 6, gy + 6); x.stroke(); }
     L.solids.forEach((q, i) => { if (q.kind !== 'ghost' || g.s[i].seen) block(q, g.s[i]); });
     L.spikes.forEach(s => spike(s.x, s.w, 1)); L.pops.forEach((s, i) => { if (g.pops[i] >= 0) spike(Engine.popX(s, g.pops[i]), s.w, Math.min(1, g.pops[i] / 5)); });
     L.ceil.forEach(q => { x.fillStyle = '#3b3d33'; x.fillRect(q.x - 3, G - 122, q.w + 6, 14); x.fillStyle = '#d9443c'; const n = Math.round(q.w / 14), w = q.w / n; for (let i = 0; i < n; i++) { x.beginPath(); x.moveTo(q.x + i * w, G - 108); x.lineTo(q.x + i * w + w / 2, G - 86); x.lineTo(q.x + i * w + w, G - 108); x.fill(); } });
